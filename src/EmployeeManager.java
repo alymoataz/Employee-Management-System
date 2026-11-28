@@ -9,11 +9,11 @@ public class EmployeeManager {
 
     public EmployeeManager() throws Exception {
 
-        employees = EmployeeFileHandler.loadEmployees();
+        employees = EmployeeFileHandler.loadEmployees();        //read the previously saved employees from a file
 
         int maxID = 0;
 
-        for(Employee e : employees) {
+        for(Employee e : employees) {       //loop for maxID
             if(e.getEmployeeID() > maxID)
                 maxID = e.getEmployeeID();
         }

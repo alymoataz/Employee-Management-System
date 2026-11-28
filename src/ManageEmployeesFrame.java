@@ -401,32 +401,32 @@ public class ManageEmployeesFrame extends JFrame {
         @Override
         public void actionPerformed(ActionEvent e) {
 
-            String searchValue = searchField.getText().trim();
+            String searchValue = searchField.getText().trim(); //Get text and remove unnecessary spaces
 
             String selectedDepartment =
-                    (String) departmentFilterBox.getSelectedItem();
+                    (String) departmentFilterBox.getSelectedItem(); //Gets selected from JComboBox convert to string
 
-            int departmentID = 0;
+            int departmentID = 0; //none selected
 
-            if(!selectedDepartment.equals("All Departments")) {
+            if(!selectedDepartment.equals("All Departments")) { //if not all departments selected
 
                 departmentID = Integer.parseInt(
                         selectedDepartment.substring(
                                 0, selectedDepartment.indexOf(" - ")
-                        )
+                        )  // Extract Department ID
                 );
             }
 
             int employeeID = 0;
-            String idText = searchIdField.getText().trim();
+            String idText = searchIdField.getText().trim(); //Enter ID
 
             if(!idText.isEmpty()) {
 
                 try {
-                    employeeID = Integer.parseInt(idText);
+                    employeeID = Integer.parseInt(idText); //Convert ID to integer
 
                     if(employeeID <= 0) {
-                        throw new NumberFormatException();
+                        throw new NumberFormatException(); //Validate
                     }
                 }
                 catch(NumberFormatException ex) {
@@ -435,7 +435,7 @@ public class ManageEmployeesFrame extends JFrame {
                             ManageEmployeesFrame.this,
                             "Employee ID must be a positive whole number.",
                             "Invalid Input",
-                            JOptionPane.ERROR_MESSAGE
+                            JOptionPane.ERROR_MESSAGE  //Displays error window
                     );
 
                     return;
@@ -444,20 +444,20 @@ public class ManageEmployeesFrame extends JFrame {
 
             ArrayList<Employee> results =
                     employeeManager.searchEmployees(
-                            searchValue, departmentID, employeeID
+                            searchValue, departmentID, employeeID  // Searches using each
                     );
 
-            tableModel.setRowCount(0);
+            tableModel.setRowCount(0); //Clear old table
 
             for(Employee emp : results) {
-                addEmployeeRow(emp);
+                addEmployeeRow(emp);      // Displays  search results by adding to JTable
             }
 
             if(results.isEmpty()) {
-                showNoResults();
+                showNoResults();    // calls method
             }
 
-            clearForm();
+            clearForm();  //Clear fields
         }
     }
 
@@ -465,7 +465,7 @@ public class ManageEmployeesFrame extends JFrame {
     private void showNoResults() {
 
         JOptionPane.showMessageDialog(
-                ManageEmployeesFrame.this,
+                ManageEmployeesFrame.this,      // Displays message
                 "No matching employees found."
         );
     }
@@ -477,10 +477,10 @@ public class ManageEmployeesFrame extends JFrame {
         public void actionPerformed(ActionEvent e) {
 
             searchField.setText("");
-            searchIdField.setText("");
-            departmentFilterBox.setSelectedIndex(0);
+            searchIdField.setText(""); //clear text fields
+            departmentFilterBox.setSelectedIndex(0); //Select first dropdown option
 
-            refreshTable();
+            refreshTable(); //reload employees
             clearForm();
         }
     }
@@ -491,7 +491,7 @@ public class ManageEmployeesFrame extends JFrame {
         @Override
         public void actionPerformed(ActionEvent e) {
 
-            if(selectedEmployeeID == -1) {
+            if(selectedEmployeeID == -1) {  // No employee selected
 
                 JOptionPane.showMessageDialog(
                         ManageEmployeesFrame.this,
@@ -506,7 +506,7 @@ public class ManageEmployeesFrame extends JFrame {
                 String name = nameField.getText().trim();
                 String position = positionField.getText().trim();
 
-                if(name.isEmpty() || position.isEmpty()
+                if(name.isEmpty() || position.isEmpty()            //Validate if Empty Fields
                         || ageField.getText().trim().isEmpty()
                         || salaryField.getText().trim().isEmpty()
                         || bonusField.getText().trim().isEmpty()) {
@@ -536,7 +536,7 @@ public class ManageEmployeesFrame extends JFrame {
                         employeeManager.searchEmployeeByID(selectedEmployeeID);
 
                 if(employee instanceof PartTimeEmployee
-                        && secondSalary != Math.floor(secondSalary)) {
+                        && secondSalary != Math.floor(secondSalary)) {  //if working hours not whole
 
                     JOptionPane.showMessageDialog(
                             ManageEmployeesFrame.this,
@@ -585,7 +585,7 @@ public class ManageEmployeesFrame extends JFrame {
 
                 JOptionPane.showMessageDialog(
                         ManageEmployeesFrame.this,
-                        ex.getMessage()
+                        ex.getMessage()     //Gets the error message associated with that exception.
                 );
             }
             catch(IOException ex) {
@@ -614,7 +614,7 @@ public class ManageEmployeesFrame extends JFrame {
                 return;
             }
 
-            int choice = JOptionPane.showConfirmDialog(
+            int choice = JOptionPane.showConfirmDialog(     //Ask for confirmation
                     ManageEmployeesFrame.this,
                     "Are you sure you want to delete this employee?",
                     "Confirm Delete",
@@ -626,7 +626,7 @@ public class ManageEmployeesFrame extends JFrame {
                 try {
 
                     boolean deleted =
-                            employeeManager.deleteEmployee(selectedEmployeeID);
+                            employeeManager.deleteEmployee(selectedEmployeeID);     //delete employee
 
                     if(deleted) {
 
