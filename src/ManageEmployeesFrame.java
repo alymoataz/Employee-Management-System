@@ -38,6 +38,7 @@ public class ManageEmployeesFrame extends JFrame {
 
     private int selectedEmployeeID = -1;
 
+
     public ManageEmployeesFrame(EmployeeManager employeeManager,
                                 DepartmentManager departmentManager,
                                 DashboardFrame dashboard) {
@@ -394,7 +395,7 @@ public class ManageEmployeesFrame extends JFrame {
         }
     }
 
-    // Search by name, employee ID and department ID
+    // Search by name, employee ID and department ID (Ossama)
     private class SearchHandler implements ActionListener {
 
         @Override
@@ -460,6 +461,7 @@ public class ManageEmployeesFrame extends JFrame {
         }
     }
 
+    //Ossama
     private void showNoResults() {
 
         JOptionPane.showMessageDialog(
@@ -468,7 +470,7 @@ public class ManageEmployeesFrame extends JFrame {
         );
     }
 
-    // Show all
+    // Show all (Ossama)
     private class ShowAllHandler implements ActionListener {
 
         @Override
@@ -483,7 +485,7 @@ public class ManageEmployeesFrame extends JFrame {
         }
     }
 
-    // Update
+    // Update (Ossama)
     private class UpdateHandler implements ActionListener {
 
         @Override
@@ -596,7 +598,7 @@ public class ManageEmployeesFrame extends JFrame {
         }
     }
 
-    // Delete
+    // Delete (Ossama)
     private class DeleteHandler implements ActionListener {
 
         @Override
