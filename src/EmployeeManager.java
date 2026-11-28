@@ -124,12 +124,12 @@ public class EmployeeManager {
                                   String position, Department department,
                                   double salary1, double salary2) throws IOException {
 
-        Employee e = searchEmployeeByID(id);
+        Employee e = searchEmployeeByID(id);        //find employee
 
         if(e == null)
             return false;
 
-        // snapshot so a failed update leaves the object untouched
+        // snapshot so a failed update leaves the object untouched(save old info)
         String oldName = e.getFullName();
         int oldAge = e.getAge();
         String oldPosition = e.getPosition();
