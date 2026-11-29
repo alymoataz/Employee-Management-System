@@ -439,24 +439,24 @@ public class ManageEmployeesFrame extends JFrame {
     }
 
 
-    // Search by name, employee ID and department ID
+    // Search by name, employee ID and department ID (Ossama)
 
     private class SearchHandler implements ActionListener {
 
         @Override
         public void actionPerformed(ActionEvent e) {
 
-            String searchValue = searchField.getText().trim();
+            String searchValue = searchField.getText().trim();  //Get text and remove unnecessary spaces
 
             String selectedDepartment =
-                    (String) departmentFilterBox.getSelectedItem();
+                    (String) departmentFilterBox.getSelectedItem(); //Gets selected item from JComboBox convert to string
 
-            int departmentID = 0;
+            int departmentID = 0;   //none selected
 
             if (selectedDepartment != null &&
-                    !selectedDepartment.equals("All Departments")) {
+                    !selectedDepartment.equals("All Departments")) {    //if no department was selected and not all departments selected
 
-                departmentID = Integer.parseInt(
+                departmentID = Integer.parseInt(        //Extract Department ID
                         selectedDepartment.substring(
                                 0, selectedDepartment.indexOf(" - ")
                         )
@@ -464,21 +464,21 @@ public class ManageEmployeesFrame extends JFrame {
             }
 
             int employeeID = 0;
-            String idText = searchIdField.getText().trim();
+            String idText = searchIdField.getText().trim(); //Enter ID
 
             if (!idText.isEmpty()) {
 
                 try {
 
-                    employeeID = Integer.parseInt(idText);
+                    employeeID = Integer.parseInt(idText);  //Convert id to integer
 
-                    if (employeeID <= 0) {
+                    if (employeeID <= 0) {  //Validate
                         throw new NumberFormatException();
                     }
 
                 } catch (NumberFormatException ex) {
 
-                    JOptionPane.showMessageDialog(
+                    JOptionPane.showMessageDialog(      //Display error window
                             ManageEmployeesFrame.this,
                             "Employee ID must be a positive whole number.",
                             "Invalid Input",
@@ -490,35 +490,35 @@ public class ManageEmployeesFrame extends JFrame {
             }
 
             ArrayList<Employee> results =
-                    employeeManager.searchEmployees(
+                    employeeManager.searchEmployees(    //Search using these fields
                             searchValue, departmentID, employeeID
                     );
 
-            tableModel.setRowCount(0);
+            tableModel.setRowCount(0);  //Clear old table before displaying search results
 
             for (Employee emp : results) {
-                addEmployeeRow(emp);
+                addEmployeeRow(emp);        //Display search results by adding to JTable
             }
 
             if (results.isEmpty()) {
                 showNoResults();
             }
 
-            clearForm();
+            clearForm();    //Clear fields
         }
     }
 
-
+    //Ossama
     private void showNoResults() {
 
         JOptionPane.showMessageDialog(
-                ManageEmployeesFrame.this,
+                ManageEmployeesFrame.this,  //Displays message when no result found
                 "No matching employees found."
         );
     }
 
 
-    // Show all employees
+    // Show all employees (Ossama)
 
     private class ShowAllHandler implements ActionListener {
 
@@ -526,23 +526,23 @@ public class ManageEmployeesFrame extends JFrame {
         public void actionPerformed(ActionEvent e) {
 
             searchField.setText("");
-            searchIdField.setText("");
-            departmentFilterBox.setSelectedIndex(0);
+            searchIdField.setText("");  //Clear text fields
+            departmentFilterBox.setSelectedIndex(0);    //Select first dropdown option
 
-            refreshTable();
+            refreshTable(); //reload employees
             clearForm();
         }
     }
 
 
-    // Update selected employee
+    // Update selected employee (Ossama)
 
     private class UpdateHandler implements ActionListener {
 
         @Override
         public void actionPerformed(ActionEvent e) {
 
-            if (selectedEmployeeID == -1) {
+            if (selectedEmployeeID == -1) { //No employee selected
 
                 JOptionPane.showMessageDialog(
                         ManageEmployeesFrame.this,
@@ -557,7 +557,7 @@ public class ManageEmployeesFrame extends JFrame {
                 String name = nameField.getText().trim();
                 String position = positionField.getText().trim();
 
-                if (name.isEmpty() || position.isEmpty()
+                if (name.isEmpty() || position.isEmpty()    //Validate if empty fields
                         || ageField.getText().trim().isEmpty()
                         || salaryField.getText().trim().isEmpty()
                         || bonusField.getText().trim().isEmpty()) {
@@ -597,7 +597,7 @@ public class ManageEmployeesFrame extends JFrame {
                         employeeManager.searchEmployeeByID(selectedEmployeeID);
 
                 if (employee instanceof PartTimeEmployee
-                        && secondSalary != Math.floor(secondSalary)) {
+                        && secondSalary != Math.floor(secondSalary)) {  //if working hours not whole
 
                     JOptionPane.showMessageDialog(
                             ManageEmployeesFrame.this,
@@ -646,7 +646,7 @@ public class ManageEmployeesFrame extends JFrame {
 
                 JOptionPane.showMessageDialog(
                         ManageEmployeesFrame.this,
-                        ex.getMessage()
+                        ex.getMessage() //Gets error message associated with that exception
                 );
 
             } catch (IOException ex) {
@@ -660,7 +660,7 @@ public class ManageEmployeesFrame extends JFrame {
     }
 
 
-    // Delete selected employee
+    // Delete selected employee (Ossama)
 
     private class DeleteHandler implements ActionListener {
 
@@ -677,7 +677,7 @@ public class ManageEmployeesFrame extends JFrame {
                 return;
             }
 
-            int choice = JOptionPane.showConfirmDialog(
+            int choice = JOptionPane.showConfirmDialog( //Ask for confirmation
                     ManageEmployeesFrame.this,
                     "Are you sure you want to delete this employee?",
                     "Confirm Delete",
@@ -689,7 +689,7 @@ public class ManageEmployeesFrame extends JFrame {
                 try {
 
                     boolean deleted =
-                            employeeManager.deleteEmployee(selectedEmployeeID);
+                            employeeManager.deleteEmployee(selectedEmployeeID); //delete employee
 
                     if (deleted) {
 
