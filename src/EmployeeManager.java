@@ -1,6 +1,7 @@
 import java.io.IOException;
 import java.util.ArrayList;
 
+//Ossama
 public class EmployeeManager {
 
     private ArrayList<Employee> employees;
@@ -9,7 +10,7 @@ public class EmployeeManager {
 
     public EmployeeManager() throws Exception {
 
-        employees = EmployeeFileHandler.loadEmployees();
+        employees = EmployeeFileHandler.loadEmployees();    //load from file
 
         int maxID = 0;
 
@@ -39,7 +40,7 @@ public class EmployeeManager {
         }
 
         employees.add(e);
-        EmployeeFileHandler.saveEmployees(employees);
+        EmployeeFileHandler.saveEmployees(employees);   //save in file
         return true;
     }
 
@@ -127,7 +128,7 @@ public class EmployeeManager {
         if(e == null)
             return false;
 
-        // snapshot so a failed update leaves the object untouched
+        // snapshot so a failed update leaves the object untouched (keep old values)
         String oldName = e.getFullName();
         int oldAge = e.getAge();
         String oldPosition = e.getPosition();
